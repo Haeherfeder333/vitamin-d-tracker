@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de-DE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Vitamin D Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Vitamin D Tracker</h1>
+    <form>
+      <fieldset>
+        <legend>Gib das Datum der Einnahme und die Anzahl ein</legend>
+        <p>
+          <label for="intake-date">Datum der Einnahme</label>
+          <input type="date" id="intake-date" required />
+        </p>
+        <p>
+            <label for="intake-amount">Anzahl an Tabletten (je 2000 I.E.)</label>
+            <input type="number" id="intake-amount" required min="1" max="2" step="1" value="2"/>
+        </p>
+        <!--<p>
+          <label for="end-date">End date</label>
+          <input type="date" id="end-date" required />
+        </p>
+        -->
+      </fieldset>
+      <p>
+        <button type="submit">Einnahme hinzufügen</button>
+      </p>
+    </form>
+    <section id="past-intakes">
+        <h2>Frühere Einnahmen</h2>
+        <i>Keine Daten</i>
+        <!--
+        <ul>
+            <li>Am 01.06.2024</li>
+            <li>Am 02.06.2024</li>
+        </ul>
+        -->
+    </section>
+    <script src="app.js" defer></script>
+  </body>
+</html>
