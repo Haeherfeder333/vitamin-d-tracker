@@ -1,4 +1,4 @@
-const VERSION = "v1";
+const VERSION = "v1.1.0";
 const CACHE_NAME = `vitamin-d-tracker-${VERSION}`;
 
 const APP_STATIC_RESOURCES = [
@@ -40,7 +40,7 @@ self.addEventListener("fetch", (event) => {
     // when seeking an HTML page
     if (event.request.mode === "navigate") {
         // Return to the index.html page
-        event.respondWith(caches.match("./"));
+        event.respondWith(caches.match("./index.html"));
         return;
     }
 

@@ -81,16 +81,20 @@ function renderPastIntakes() {
   // get the parsed string of intakes, or an empty array.
   const intakes = getAllStoredIntakes();
 
-  // exit if there are no intakes
-  if (intakes.length === 0) {
-    return;
-  }
-
   // Clear the list of past intakes, since we're going to re-render it.
   pastIntakesEl.textContent = "";
 
   const pastIntakeHeader = document.createElement("h2");
   pastIntakeHeader.textContent = "Frühere Einnahmen";
+  pastIntakesEl.appendChild(pastIntakeHeader);
+
+  // exit if there are no intakes
+  if (intakes.length === 0) {
+    const nodataEl = document.createElement("i");
+    nodataEl.textContent = "Keine Daten";
+    pastIntakesEl.appendChild(nodataEl);
+    return;
+  }
 
   const pastIntakeList = document.createElement("ul");
 
@@ -100,11 +104,23 @@ function renderPastIntakes() {
     intakeEl.textContent = `Am ${formatDate(
       intake.date,
     )}: ${intake.amount} * 2000 I.E.`;
+    const deleteButtonEl = document.createElement("button");
+    deleteButtonEl.textContent = "Löschen";
+    deleteButtonEl.addEventListener("click", () => {
+      deleteIntake(intake.date, intake.amount);
+    });
+    intakeEl.appendChild(deleteButtonEl);
     pastIntakeList.appendChild(intakeEl);
   });
-
-  pastIntakesEl.appendChild(pastIntakeHeader);
+  
   pastIntakesEl.appendChild(pastIntakeList);
+}
+
+function deleteIntake(date, amount) {
+    const intakes = getAllStoredIntakes();
+    const updatedIntakes = intakes.filter((intake) => intake.date !== date || intake.amount !== amount);
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedIntakes));
+    renderPastIntakes();
 }
 
 function formatDate(dateString) {
