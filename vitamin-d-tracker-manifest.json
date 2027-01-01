@@ -2,7 +2,7 @@
     "name": "Vitamin D Tracker",
     "short_name": "VitDTrck",
     "description": "A simple app to track your vitamin D intake.",
-    "start_url": "/vitamin-d-tracker",
+    "start_url": "./",
     "theme_color": "#eeffee",
     "background_color": "#eeffee",
     "display": "standalone",
